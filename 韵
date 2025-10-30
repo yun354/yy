@@ -1,0 +1,56 @@
+import tkinter as tk
+import random
+import threading
+import time
+import sys
+
+def show_warm_tip():
+    window = tk.Tk()
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+    window_width = 250
+    window_height = 60
+    x = random.randrange(0, screen_width - window_width)
+    y = random.randrange(0, screen_height - window_height)
+    window.title("温馨提示")
+    window.geometry(f"{window_width}x{window_height}+{x}+{y}")
+    tips = [
+        "天天开心，烦恼全走！", "天冷加衣，别着凉啦！", "按时吃饭，照顾好自己~",
+        "今天也要元气满满哦！", "保持好心情", "多喝水，身体才会棒!", "下雨天带伞，别淋着雨~",
+        "别给自己太大压力", "今天的你也超棒", "我错了",
+        "要注意补充维生素哦!","想你了哟", "愿所有烦恼都消失",
+        "别熬夜", "今天过得开心嘛", "路滑慢慢走，小心脚下！"
+    ]
+    tip = random.choice(tips)
+    bg_colors = [
+        'lightpink', 'skyblue', 'lightblue', 'lightsteelblue', 'powderblue',
+        'lightcyan', 'aliceblue', 'azure', 'lightgreen', 'lavender',
+        'lightyellow', 'plum', 'coral', 'bisque', 'aquamarine',
+        'mistyrose', 'honeydew', 'lavenderblush', 'oldlace'
+    ]
+    bg = random.choice(bg_colors)
+    tk.Label(
+        window,
+        text=tip,
+        bg=bg,
+        font=("微软雅黑", 16),
+        width=30,
+        height=3
+    ).pack()
+    window.attributes('-topmost', True)
+    def on_space(event):
+        window.destroy()
+        for t in threads:
+            if t.is_alive():
+                pass
+        sys.exit()
+    window.bind('<space>', on_space)
+    window.mainloop()
+
+threads = []
+if __name__ == '__main__':
+    for i in range(1000):
+        t = threading.Thread(target=show_warm_tip)
+        threads.append(t)
+        time.sleep(0.001)
+        t.start()
